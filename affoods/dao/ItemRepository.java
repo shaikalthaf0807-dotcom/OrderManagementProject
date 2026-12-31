@@ -1,0 +1,18 @@
+package com.affoods.dao;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.affoods.model.Items;
+
+@Repository
+public interface ItemRepository extends JpaRepository<Items, Integer>{
+	
+	@Query("update Items set rating= ?2 where itemId= ?1")
+	@Modifying
+	@Transactional
+	public int updateRating(int itemId,double rating);
+}
